@@ -2,15 +2,13 @@
 -- Email addresses use the reserved example.com domain.
 USE querypulse;
 
-INSERT INTO plans (plan_id, plan_code, plan_name, billing_cycle, price, currency) VALUES
+INSERT INTO plans (plan_id,plan_code,plan_name,billing_cycle,price,currency) VALUES
 (1,'START-M','Starter Monthly','monthly',19.00,'USD'),
 (2,'PRO-M','Professional Monthly','monthly',49.00,'USD'),
 (3,'TEAM-M','Team Monthly','monthly',99.00,'USD'),
 (4,'PRO-Y','Professional Annual','annual',499.00,'USD');
 
-INSERT INTO customers
-(customer_id,customer_code,full_name,email,signup_date,country_code,acquisition_channel,customer_status)
-VALUES
+INSERT INTO customers (customer_id,customer_code,full_name,email,signup_date,country_code,acquisition_channel,customer_status) VALUES
 (1,'CUS-0001','Avery Morgan','avery.morgan@example.com','2025-01-05','US','organic','active'),
 (2,'CUS-0002','Jordan Ellis','jordan.ellis@example.com','2025-02-05','GB','referral','active'),
 (3,'CUS-0003','Taylor Brooks','taylor.brooks@example.com','2025-03-05','CA','paid_search','active'),
@@ -24,25 +22,21 @@ VALUES
 (11,'CUS-0011','Skyler Turner','skyler.turner@example.com','2025-11-05','CA','organic','active'),
 (12,'CUS-0012','Peyton Ward','peyton.ward@example.com','2025-12-05','AU','referral','active');
 
-INSERT INTO subscriptions
-(subscription_id,subscription_code,customer_id,plan_id,start_date,end_date,subscription_status,cancellation_reason)
-VALUES
+INSERT INTO subscriptions (subscription_id,subscription_code,customer_id,plan_id,start_date,end_date,subscription_status,cancellation_reason) VALUES
 (1,'SUB-0001',1,1,'2025-01-05',NULL,'active',NULL),
 (2,'SUB-0002',2,2,'2025-02-05',NULL,'active',NULL),
 (3,'SUB-0003',3,3,'2025-03-05',NULL,'active',NULL),
 (4,'SUB-0004',4,4,'2025-04-05',NULL,'active',NULL),
 (5,'SUB-0005',5,1,'2025-05-05',NULL,'active',NULL),
-(6,'SUB-0006',6,2,'2025-06-05','2025-11-05,'cancelled','Budget constraints'),
+(6,'SUB-0006',6,2,'2025-06-05','2025-11-05','cancelled','Budget constraints'),
 (7,'SUB-0007',7,3,'2025-07-05',NULL,'active',NULL),
 (8,'SUB-0008',8,4,'2025-08-05',NULL,'active',NULL),
-(9,'SUB-0009',9,1,'2025-09-05','2025-14-05,'cancelled','Budget constraints'),
+(9,'SUB-0009',9,1,'2025-09-05','2025-12-05','cancelled','Budget constraints'),
 (10,'SUB-0010',10,2,'2025-10-05',NULL,'active',NULL),
 (11,'SUB-0011',11,3,'2025-11-05',NULL,'active',NULL),
 (12,'SUB-0012',12,4,'2025-12-05',NULL,'active',NULL);
 
-INSERT INTO payments
-(payment_id,invoice_reference,subscription_id,payment_date,amount,currency,payment_status,payment_method)
-VALUES
+INSERT INTO payments (payment_id,invoice_reference,subscription_id,payment_date,amount,currency,payment_status,payment_method) VALUES
 (1,'INV-DEMO-0001',1,'2025-01-05',49.00,'USD','paid','card'),
 (2,'INV-DEMO-0002',2,'2025-02-05',499.00,'USD','paid','bank_transfer'),
 (3,'INV-DEMO-0003',3,'2025-03-05',19.00,'USD','paid','wallet'),
