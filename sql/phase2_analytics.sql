@@ -93,12 +93,12 @@ monthly_base AS (
 ),
 monthly_cancellations AS (
     SELECT
-        DATE_SUB(DATE_FORMAT(end_date, '%Y-%m-01'), INTERVAL 0 DAY) AS month_start,
+        STR_TO_DATE(DATE_FORMAT(end_date, '%Y-%m-01'), '%Y-%m-%d') AS month_start,
         COUNT(*) AS cancelled_subscriptions
     FROM subscriptions
     WHERE subscription_status = 'cancelled'
       AND end_date IS NOT NULL
-    GROUP BY DATE_FORMAT(end_date, '%Y-%m-01')
+    GROUP BY STR_TO_DATE(DATE_FORMAT(end_date, '%Y-%m-01'), '%Y-%m-%d')
 )
 SELECT
     mb.month_start,
