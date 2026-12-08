@@ -29,10 +29,18 @@ querypulse-customer-revenue-intelligence/
 │   └── phase2_analytics.sql
 ├── docs/
 │   ├── data_dictionary.md
-│   └── phase2_sql_guide.md
+│   ├── phase2_sql_guide.md
+│   └── validation.md
 ├── dashboard/
 │   ├── app.py
 │   └── README.md
+├── tests/
+│   └── test_database.py
+├── scripts/
+│   └── init_test_db.py
+├── .github/
+│   └── workflows/
+│       └── validate.yml
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
