@@ -5,18 +5,18 @@ QueryPulse is a SQL-first analytics project for a fictional subscription busines
 ## Project goals
 
 - Build a normalized relational database in MySQL 8.4.
-- Use realistic, reproducible synthetic data.
+- Use reproducible synthetic data.
 - Answer business questions with advanced SQL.
 - Track recurring revenue, customer lifetime revenue, retention and churn.
-- Present validated findings in an interactive analytics dashboard.
+- Present findings in an interactive analytics dashboard.
 
 ## Technology
 
 - **Database:** MySQL 8.4
 - **Primary skill:** SQL (joins, aggregations, CTEs, window functions)
-- **Planned analytics layer:** Python, Pandas and Streamlit
-- **Planned charts:** Plotly
-- **Testing:** SQL validation and Python tests
+- **Dashboard:** Python, Pandas, Streamlit and Plotly
+- **Database access:** SQLAlchemy and PyMySQL
+- **Testing:** SQL validation and Python tests (Phase 4)
 
 ## Repository structure
 
@@ -30,28 +30,60 @@ querypulse-customer-revenue-intelligence/
 ├── docs/
 │   ├── data_dictionary.md
 │   └── phase2_sql_guide.md
-├── dashboard/               # Added in Phase 3
-├── tests/                   # Added in Phase 4
+├── dashboard/
+│   ├── app.py
+│   └── README.md
+├── requirements.txt
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
 ## Project progress
 
-1. **Phase 1 — Database foundation:** completed. Includes relational tables, keys, constraints, indexes and fictional seed records.
-2. **Phase 2 — SQL intelligence:** completed. Includes customer lifetime revenue, MRR, churn, cohort retention, RFM segmentation and acquisition-channel performance.
-3. **Phase 3 — Dashboard:** next. Interactive revenue and customer analytics.
-4. **Phase 4 — Validation and delivery:** planned. Tests, final documentation and screenshots.
+1. **Phase 1 — Database foundation:** completed. Relational tables, keys, constraints, indexes and fictional seed records.
+2. **Phase 2 — SQL intelligence:** completed. Customer lifetime revenue, MRR, churn, cohort retention, RFM segmentation and acquisition-channel performance.
+3. **Phase 3 — Interactive dashboard:** completed. Streamlit dashboard with KPI cards, revenue trends, plan mix, acquisition-channel performance, cancellation counts, RFM segments and top customers.
+4. **Phase 4 — Validation and delivery:** next. Automated checks, query validation and final project evidence.
 
 ## Getting started
 
-1. Install MySQL 8.4.
-2. Run `database/schema.sql` to create the database and tables.
-3. Run `database/seed.sql` to load the sample records.
-4. Run `sql/phase2_analytics.sql` in MySQL Workbench or another MySQL 8.0+ client.
-5. Read `docs/phase2_sql_guide.md` for metric definitions and interpretation.
+### 1. Create and load the database
 
-Run the schema before the seed script. The Phase 2 SQL file sets a reporting date in `@analysis_date`; change it to calculate a different MRR snapshot and RFM recency.
+Run these scripts in MySQL in this order:
+
+1. `database/schema.sql`
+2. `database/seed.sql`
+
+### 2. Install dashboard dependencies
+
+From the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 3. Configure the database connection
+
+Set the environment variables listed in `.env.example`:
+
+- `MYSQL_HOST`
+- `MYSQL_PORT`
+- `MYSQL_DATABASE`
+- `MYSQL_USER`
+- `MYSQL_PASSWORD`
+
+Use your own local MySQL credentials. Do not commit passwords or secret values.
+
+### 4. Run the dashboard
+
+```bash
+streamlit run dashboard/app.py
+```
+
+For dashboard-specific setup and metric notes, see [dashboard/README.md](dashboard/README.md).
+
+To run the SQL analysis separately, open `sql/phase2_analytics.sql` in MySQL Workbench or another MySQL 8.0+ client. See [docs/phase2_sql_guide.md](docs/phase2_sql_guide.md).
 
 ## Business context
 
