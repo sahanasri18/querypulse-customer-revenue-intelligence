@@ -44,7 +44,7 @@ querypulse-customer-revenue-intelligence/
 1. **Phase 1 — Database foundation:** completed. Relational tables, keys, constraints, indexes and fictional seed records.
 2. **Phase 2 — SQL intelligence:** completed. Customer lifetime revenue, MRR, churn, cohort retention, RFM segmentation and acquisition-channel performance.
 3. **Phase 3 — Interactive dashboard:** completed. Streamlit dashboard with KPI cards, revenue trends, plan mix, acquisition-channel performance, cancellation counts, RFM segments and top customers.
-4. **Phase 4 — Validation and delivery:** test suite and MySQL 8.4 CI workflow added; first CI run is pending.
+4. **Phase 4 — Validation and delivery:** completed. Six automated tests passed against MySQL 8.4 through GitHub Actions.
 
 ## Getting started
 
