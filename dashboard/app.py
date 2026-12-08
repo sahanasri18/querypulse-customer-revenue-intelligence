@@ -11,7 +11,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 from sqlalchemy import create_engine, text
-from sqlalchemy.engine import Engine
+from sqlalchemy.engine import Engine, URL
 
 
 st.set_page_config(
@@ -32,9 +32,13 @@ def get_engine() -> Engine:
     database = os.getenv("MYSQL_DATABASE", "querypulse")
     username = os.getenv("MYSQL_USER", "root")
     password = os.getenv("MYSQL_PASSWORD", "")
-    url = (
-        f"mysql+ pymysql://{username}:{password}@{host}:{port}/{database}"
-        .replace("mysql+ pymysql", "mysql+pymysql")
+    url = URL.create(
+        "mysql+pymysql",
+        username=username,
+        password=password,
+        host=host,
+        port=int(port),
+        database=database,
     )
     return create_engine(url, pool_pre_ping=True)
 
@@ -160,6 +164,49 @@ def load_data(_engine: Engine, snapshot_date: date) -> dict[str, pd.DataFrame]:
         params=params,
     )
 
+    rfm_segments = pd.read_sql(
+        text("""
+            WITH customer_metrics AS (
+                SELECT
+                    c.customer_id,
+                    DATEDIFF(
+                        :snapshot_date,
+                        MAX(CASE WHEN p.payment_status = 'paid' THEN p.payment_date END)
+                    ) AS recency_days,
+                    COUNT(CASE WHEN p.payment_status = 'paid' THEN p.payment_id END) AS frequency,
+                    COALESCE(SUM(CASE WHEN p.payment_status = 'paid' THEN p.amount END), 0) AS monetary
+                FROM customers c
+                LEFT JOIN subscriptions s ON s.customer_id = c.customer_id
+                LEFT JOIN payments p ON p.subscription_id = s.subscription_id
+                    AND p.payment_date <= :snapshot_date
+                WHERE c.signup_date <= :snapshot_date
+                GROUP BY c.customer_id
+            ),
+            scored AS (
+                SELECT *,
+                    5 - NTILE(5) OVER (ORDER BY recency_days DESC, customer_id) AS r_score,
+                    NTILE(5) OVER (ORDER BY frequency, customer_id) AS f_score,
+                    NTILE(5) OVER (ORDER BY monetary, customer_id) AS m_score
+                FROM customer_metrics
+            )
+            SELECT
+                CASE
+                    WHEN r_score >= 4 AND f_score >= 4 AND m_score >= 4 THEN 'Champions'
+                    WHEN r_score >= 3 AND f_score >= 3 THEN 'Loyal Customers'
+                    WHEN r_score >= 4 AND f_score <= 2 THEN 'Recent Customers'
+                    WHEN r_score <= 2 AND f_score >= 3 THEN 'At Risk'
+                    WHEN r_score <= 2 AND f_score <= 2 THEN 'Needs Attention'
+                    ELSE 'Developing'
+                END AS customer_segment,
+                COUNT(*) AS customer_count
+            FROM scored
+            GROUP BY customer_segment
+            ORDER BY customer_count DESC
+        """),
+        _engine,
+        params=params,
+    )
+
     churn = pd.read_sql(
         text("""
             SELECT DATE_FORMAT(end_date, '%Y-%m-01') AS month,
@@ -183,6 +230,7 @@ def load_data(_engine: Engine, snapshot_date: date) -> dict[str, pd.DataFrame]:
         "plan_mix": plan_mix,
         "channel_revenue": channel_revenue,
         "customer_value": customer_value,
+        "rfm_segments": rfm_segments,
         "churn": churn,
     }
 
@@ -275,6 +323,20 @@ with right:
         st.plotly_chart(fig, use_container_width=True)
     else:
         st.info("No cancelled subscriptions found for this reporting date.")
+
+st.subheader("RFM customer segments")
+segments = data["rfm_segments"]
+if not segments.empty:
+    fig = px.bar(
+        segments,
+        x="customer_segment",
+        y="customer_count",
+        labels={"customer_segment": "Segment", "customer_count": "Customers"},
+    )
+    fig.update_layout(margin=dict(l=10, r=10, t=20, b=10))
+    st.plotly_chart(fig, use_container_width=True)
+else:
+    st.info("RFM segments are not available for this reporting date.")
 
 st.subheader("Top customers by historical paid revenue")
 top_customers = data["customer_value"]
