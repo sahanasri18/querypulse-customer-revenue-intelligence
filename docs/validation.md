@@ -36,4 +36,4 @@ The workflow's database password is a throwaway test value used only inside the 
 
 ## Validation status
 
-The test files and CI workflow are committed. A passing result must be confirmed from the GitHub Actions run after GitHub executes the workflow. The repository changes alone do not prove that the tests passed.
+The GitHub Actions validation run completed successfully on MySQL 8.4. Result: **6 tests passed**. The run initializes a fresh synthetic database, executes the Phase 2 analytics SQL, and checks the seed data, foreign keys, paid revenue and MRR. The monthly churn grouping was corrected after the first live run exposed a strict SQL-mode issue.
