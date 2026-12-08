@@ -1,113 +1,61 @@
--- Synthetic sample data | Run after database/schema.sql
+-- QueryPulse synthetic seed data; all identities and transactions are fictional.
+-- Email addresses use the reserved example.com domain.
 USE querypulse;
 
-INSERT INTO plans (plan_id,plan_name,billing_cycle,price,currency) VALUES
-(1,'Starter Monthly','Monthly',19.00,'USD'),
-(2,'Growth Monthly','Monthly',49.00,'USD'),
-(3,'Business Monthly','Monthly',99.00,'USD'),
-(4,'Growth Annual','Annual',490.00,'USD')
-ON DUPLICATE KEY UPDATE plan_name=VALUES(plan_name);
+INSERT INTO plans (plan_id, plan_code, plan_name, billing_cycle, price, currency) VALUES
+(1,'START-M','Starter Monthly','monthly',19.00,'USD'),
+(2,'PRO-M','Professional Monthly','monthly',49.00,'USD'),
+(3,'TEAM-M','Team Monthly','monthly',99.00,'USD'),
+(4,'PRO-Y','Professional Annual','annual',499.00,'USD');
 
-INSERT INTO customers (customer_id,full_name,email,signup_date,country,acquisition_channel,customer_status) VALUES
-(1,'Ava Martin','ava.martin@example.com','2025-01-05','United States','Organic','Active'),
-(2,'Noah Wilson','noah.wilson@example.com','2025-01-12','United Kingdom','Paid Search','Active'),
-(3,'Mia Chen','mia.chen@example.com','2025-01-20','Singapore','Referral','Active'),
-(4,'Liam Patel','liam.patel@example.com','2025-02-02','India','Social','Active'),
-(5,'Sophia Garcia','sophia.garcia@example.com','2025-02-14','United States','Organic','Active'),
-(6,'Ethan Brown','ethan.brown@example.com','2025-02-25','Australia','Partner','Inactive'),
-(7,'Isabella Kim','isabella.kim@example.com','2025-03-03','South Korea','Paid Search','Active'),
-(8,'Lucas Taylor','lucas.taylor@example.com','2025-03-18','Canada','Referral','Active'),
-(9,'Amelia Davis','amelia.davis@example.com','2025-04-01','United Kingdom','Social','Active'),
-(10,'Oliver Thomas','oliver.thomas@example.com','2025-04-16','India','Organic','Active'),
-(11,'Harper Lee','harper.lee@example.com','2025-05-07','Singapore','Paid Search','Active'),
-(12,'James Anderson','james.anderson@example.com','2025-05-19','United States','Partner','Inactive'),
-(13,'Evelyn Moore','evelyn.moore@example.com','2025-06-04','Australia','Referral','Active'),
-(14,'Benjamin Clark','benjamin.clark@example.com','2025-06-22','Canada','Organic','Active'),
-(15,'Charlotte Lewis','charlotte.lewis@example.com','2025-07-09','India','Social','Active'),
-(16,'Henry Walker','henry.walker@example.com','2025-07-27','United Kingdom','Paid Search','Active'),
-(17,'Abigail Hall','abigail.hall@example.com','2025-08-11','United States','Referral','Active'),
-(18,'Alexander Young','alexander.young@example.com','2025-08-29','Singapore','Organic','Inactive'),
-(19,'Emily Allen','emily.allen@example.com','2025-09-13','South Korea','Partner','Active'),
-(20,'Daniel King','daniel.king@example.com','2025-10-02','Australia','Social','Active'),
-(21,'Ella Wright','ella.wright@example.com','2025-10-18','Canada','Organic','Active'),
-(22,'Michael Scott','michael.scott@example.com','2025-11-06','United States','Paid Search','Active'),
-(23,'Scarlett Green','scarlett.green@example.com','2025-11-21','India','Referral','Active'),
-(24,'William Baker','william.baker@example.com','2025-12-08','United Kingdom','Partner','Active'),
-(25,'Grace Nelson','grace.nelson@example.com','2026-01-14','Singapore','Social','Active'),
-(26,'Jack Carter','jack.carter@example.com','2026-02-03','Australia','Organic','Active'),
-(27,'Chloe Mitchell','chloe.mitchell@example.com','2026-03-17','Canada','Paid Search','Active'),
-(28,'Sebastian Perez','sebastian.perez@example.com','2026-04-09','United States','Referral','Active'),
-(29,'Lily Roberts','lily.roberts@example.com','2026-05-26','India','Organic','Active'),
-(30,'David Turner','david.turner@example.com','2026-06-15','United Kingdom','Social','Active')
-ON DUPLICATE KEY UPDATE email=VALUES(email);
+INSERT INTO customers
+(customer_id,customer_code,full_name,email,signup_date,country_code,acquisition_channel,customer_status)
+VALUES
+(1,'CUS-0001','Avery Morgan','avery.morgan@example.com','2025-01-05','US','organic','active'),
+(2,'CUS-0002','Jordan Ellis','jordan.ellis@example.com','2025-02-05','GB','referral','active'),
+(3,'CUS-0003','Taylor Brooks','taylor.brooks@example.com','2025-03-05','CA','paid_search','active'),
+(4,'CUS-0004','Riley Bennett','riley.bennett@example.com','2025-04-05','AU','social','active'),
+(5,'CUS-0005','Casey Parker','casey.parker@example.com','2025-05-05','DE','partner','active'),
+(6,'CUS-0006','Morgan Reed','morgan.reed@example.com','2025-06-05','IN','organic','inactive'),
+(7,'CUS-0007','Quinn Foster','quinn.foster@example.com','2025-07-05','SG','referral','active'),
+(8,'CUS-0008','Cameron Hayes','cameron.hayes@example.com','2025-08-05','FR','paid_search','active'),
+(9,'CUS-0009','Drew Collins','drew.collins@example.com','2025-09-05','US','social','inactive'),
+(10,'CUS-0010','Reese Mitchell','reese.mitchell@example.com','2025-10-05','GB','partner','active'),
+(11,'CUS-0011','Skyler Turner','skyler.turner@example.com','2025-11-05','CA','organic','active'),
+(12,'CUS-0012','Peyton Ward','peyton.ward@example.com','2025-12-05','AU','referral','active');
 
-INSERT INTO subscriptions (subscription_id,customer_id,plan_id,start_date,end_date,status,cancellation_reason) VALUES
-(1,1,2,'2025-01-05',NULL,'Active',NULL),
-(2,2,4,'2025-01-12',NULL,'Active',NULL),
-(3,3,1,'2025-01-20','2025-07-20','Cancelled','Budget constraints'),
-(4,4,1,'2025-02-02',NULL,'Active',NULL),
-(5,5,3,'2025-02-14',NULL,'Active',NULL),
-(6,6,2,'2025-02-25','2025-06-25','Cancelled','Low usage'),
-(7,7,2,'2025-03-03',NULL,'Active',NULL),
-(8,8,4,'2025-03-18',NULL,'Active',NULL),
-(9,9,1,'2025-04-01','2025-10-01','Cancelled','Switched provider'),
-(10,10,2,'2025-04-16',NULL,'Active',NULL),
-(11,11,3,'2025-05-07',NULL,'Active',NULL),
-(12,12,1,'2025-05-19','2025-08-19','Cancelled','Budget constraints'),
-(13,13,2,'2025-06-04',NULL,'Active',NULL),
-(14,14,4,'2025-06-22',NULL,'Active',NULL),
-(15,15,1,'2025-07-09',NULL,'Active',NULL),
-(16,16,2,'2025-07-27',NULL,'Active',NULL),
-(17,17,3,'2025-08-11',NULL,'Active',NULL),
-(18,18,1,'2025-08-29','2026-01-29','Cancelled','Low usage'),
-(19,19,2,'2025-09-13',NULL,'Active',NULL),
-(20,20,3,'2025-10-02',NULL,'Active',NULL),
-(21,21,1,'2025-10-18',NULL,'Active',NULL),
-(22,22,2,'2025-11-06',NULL,'Active',NULL),
-(23,23,1,'2025-11-21',NULL,'Active',NULL),
-(24,24,4,'2025-12-08',NULL,'Active',NULL),
-(25,25,2,'2026-01-14',NULL,'Active',NULL),
-(26,26,3,'2026-02-03',NULL,'Active',NULL),
-(27,27,1,'2026-03-17',NULL,'Active',NULL),
-(28,28,2,'2026-04-09',NULL,'Active',NULL),
-(29,29,1,'2026-05-26',NULL,'Active',NULL),
-(30,30,3,'2026-06-15',NULL,'Active',NULL)
-ON DUPLICATE KEY UPDATE status=VALUES(status);
+INSERT INTO subscriptions
+(subscription_id,subscription_code,customer_id,plan_id,start_date,end_date,subscription_status,cancellation_reason)
+VALUES
+(1,'SUB-0001',1,1,'2025-01-05',NULL,'active',NULL),
+(2,'SUB-0002',2,2,'2025-02-05',NULL,'active',NULL),
+(3,'SUB-0003',3,3,'2025-03-05',NULL,'active',NULL),
+(4,'SUB-0004',4,4,'2025-04-05',NULL,'active',NULL),
+(5,'SUB-0005',5,1,'2025-05-05',NULL,'active',NULL),
+(6,'SUB-0006',6,2,'2025-06-05','2025-11-05,'cancelled','Budget constraints'),
+(7,'SUB-0007',7,3,'2025-07-05',NULL,'active',NULL),
+(8,'SUB-0008',8,4,'2025-08-05',NULL,'active',NULL),
+(9,'SUB-0009',9,1,'2025-09-05','2025-14-05,'cancelled','Budget constraints'),
+(10,'SUB-0010',10,2,'2025-10-05',NULL,'active',NULL),
+(11,'SUB-0011',11,3,'2025-11-05',NULL,'active',NULL),
+(12,'SUB-0012',12,4,'2025-12-05',NULL,'active',NULL);
 
-INSERT INTO payments (payment_id,subscription_id,payment_date,amount,currency,payment_status,payment_method,invoice_reference) VALUES
-(1,1,'2025-01-05',49,'USD','Paid','Card','QP-INV-0001'),
-(2,1,'2025-02-05',49,'USD','Paid','Card','QP-INV-0002'),
-(3,1,'2025-03-05',49,'USD','Paid','Card','QP-INV-0003'),
-(4,2,'2025-01-12',490,'USD','Paid','Bank Transfer','QP-INV-0004'),
-(5,3,'2025-01-20',19,'USD','Paid','Card','QP-INV-0005'),
-(6,3,'2025-02-20',19,'USD','Paid','Card','QP-INV-0006'),
-(7,4,'2025-02-02',19,'USD','Paid','PayPal','QP-INV-0007'),
-(8,5,'2025-02-14',99,'USD','Paid','Card','QP-INV-0008'),
-(9,6,'2025-02-25',49,'USD','Paid','Card','QP-INV-0009'),
-(10,7,'2025-03-03',49,'USD','Paid','Card','QP-INV-0010'),
-(11,8,'2025-03-18',490,'USD','Paid','Bank Transfer','QP-INV-0011'),
-(12,9,'2025-04-01',19,'USD','Paid','Card','QP-INV-0012'),
-(13,10,'2025-04-16',49,'USD','Paid','PayPal','QP-INV-0013'),
-(14,11,'2025-05-07',99,'USD','Paid','Card','QP-INV-0014'),
-(15,12,'2025-05-19',19,'USD','Paid','Card','QP-INV-0015'),
-(16,13,'2025-06-04',49,'USD','Paid','Card','QP-INV-0016'),
-(17,14,'2025-06-22',490,'USD','Paid','Bank Transfer','QP-INV-0017'),
-(18,15,'2025-07-09',19,'USD','Paid','Card','QP-INV-0018'),
-(19,16,'2025-07-27',49,'USD','Paid','PayPal','QP-INV-0019'),
-(20,17,'2025-08-11',99,'USD','Paid','Card','QP-INV-0020'),
-(21,18,'2025-08-29',19,'USD','Paid','Card','QP-INV-0021'),
-(22,19,'2025-09-13',49,'USD','Paid','Card','QP-INV-0022'),
-(23,20,'2025-10-02',99,'USD','Paid','Bank Transfer','QP-INV-0023'),
-(24,21,'2025-10-18',19,'USD','Paid','Card','QP-INV-0024'),
-(25,22,'2025-11-06',49,'USD','Paid','Card','QP-INV-0025'),
-(26,23,'2025-11-21',19,'USD','Paid','PayPal','QP-INV-0026'),
-(27,24,'2025-12-08',490,'USD','Paid','Bank Transfer','QP-INV-0027'),
-(28,25,'2026-01-14',49,'USD','Paid','Card','QP-INV-0028'),
-(29,26,'2026-02-03',99,'USD','Paid','Card','QP-INV-0029'),
-(30,27,'2026-03-17',19,'USD','Paid','PayPal','QP-INV-0030'),
-(31,28,'2026-04-09',49,'USD','Paid','Card','QP-INV-0031'),
-(32,29,'2026-05-26',19,'USD','Paid','Card','QP-INV-0032'),
-(33,30,'2026-06-15',99,'USD','Paid','Bank Transfer','QP-INV-0033'),
-(34,1,'2025-04-05',49,'USD','Failed','Card','QP-INV-0034'),
-(35,4,'2025-03-02',19,'USD','Refunded','PayPal','QP-INV-0035')
-ON DUPLICATE KEY UPDATE payment_status=VALUES(payment_status);
+INSERT INTO payments
+(payment_id,invoice_reference,subscription_id,payment_date,amount,currency,payment_status,payment_method)
+VALUES
+(1,'INV-DEMO-0001',1,'2025-01-05',49.00,'USD','paid','card'),
+(2,'INV-DEMO-0002',2,'2025-02-05',499.00,'USD','paid','bank_transfer'),
+(3,'INV-DEMO-0003',3,'2025-03-05',19.00,'USD','paid','wallet'),
+(4,'INV-DEMO-0004',4,'2025-04-05',99.00,'USD','paid','card'),
+(5,'INV-DEMO-0005',5,'2025-05-05',49.00,'USD','paid','bank_transfer'),
+(6,'INV-DEMO-0006',6,'2025-06-05',19.00,'USD','paid','wallet'),
+(7,'INV-DEMO-0007',7,'2025-07-05',49.00,'USD','paid','card'),
+(8,'INV-DEMO-0008',8,'2025-08-05',99.00,'USD','paid','bank_transfer'),
+(9,'INV-DEMO-0009',9,'2025-09-05',19.00,'USD','paid','wallet'),
+(10,'INV-DEMO-0010',10,'2025-10-05',499.00,'USD','paid','card'),
+(11,'INV-DEMO-0011',11,'2025-11-05',49.00,'USD','paid','bank_transfer'),
+(12,'INV-DEMO-0012',12,'2025-12-05',19.00,'USD','paid','wallet'),
+(13,'INV-DEMO-0013',1,'2025-01-05',99.00,'USD','paid','card'),
+(14,'INV-DEMO-0014',2,'2025-02-05',49.00,'USD','failed','bank_transfer'),
+(15,'INV-DEMO-0015',3,'2025-03-05',19.00,'USD','refunded','wallet'),
+(16,'INV-DEMO-0016',4,'2025-04-05',499.00,'USD','paid','card');
