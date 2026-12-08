@@ -136,8 +136,8 @@ def load_data(_engine: Engine, snapshot_date: date) -> dict[str, pd.DataFrame]:
             FROM customers c
             LEFT JOIN subscriptions s ON s.customer_id = c.customer_id
             LEFT JOIN payments p ON p.subscription_id = s.subscription_id
+                AND p.payment_date <= :snapshot_date
             WHERE c.signup_date <= :snapshot_date
-              AND (p.payment_date IS NULL OR p.payment_date <= :snapshot_date)
             GROUP BY c.acquisition_channel
             ORDER BY collected_revenue DESC
         """),
