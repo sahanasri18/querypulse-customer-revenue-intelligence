@@ -31,13 +31,13 @@ def db():
 def execute_script(connection, path: Path) -> None:
     """Execute a simple semicolon-delimited SQL script statement by statement."""
     source = path.read_text(encoding="utf-8")
+    source = "\n".join(
+        line for line in source.splitlines()
+        if not line.lstrip().startswith("--")
+    )
     statements = []
     for chunk in source.split(";"):
-        lines = [
-            line for line in chunk.splitlines()
-            if not line.lstrip().startswith("--")
-        ]
-        statement = "\n".join(lines).strip()
+        statement = chunk.strip()
         if statement:
             statements.append(statement)
 
