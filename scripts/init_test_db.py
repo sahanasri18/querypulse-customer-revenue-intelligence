@@ -12,12 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def execute_file(connection, path: Path) -> None:
     source = path.read_text(encoding="utf-8")
+    source = "\n".join(
+        line for line in source.splitlines()
+        if not line.lstrip().startswith("--")
+    )
     for chunk in source.split(";"):
-        lines = [
-            line for line in chunk.splitlines()
-            if not line.lstrip().startswith("--")
-        ]
-        statement = "\n".join(lines).strip()
+        statement = chunk.strip()
         if statement:
             with connection.cursor() as cursor:
                 cursor.execute(statement)
